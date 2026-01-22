@@ -1,4 +1,5 @@
 import { ChevronDown, Smartphone, Shirt, Home, Car, Gamepad2 } from 'lucide-react'
+import React from 'react'
 
 const categories = [
   { icon: <Smartphone />, label: 'Electronics' },
@@ -17,27 +18,31 @@ export default function CategoryNav({ isOpen }: { isOpen: boolean }) {
       {/* Desktop Navigation */}
       <nav className="hidden lg:block border-t">
         <div className="container-custom">
-          <div className="flex items-center justify-between py-3">
-            <div className="flex items-center gap-8">
-              <button className="flex items-center gap-2 font-semibold text-gray-700 hover:text-primary-600">
-                <span>All Categories</span>
-                <ChevronDown size={16} />
-              </button>
-              
+          <div className="flex items-center justify-between py-1">
+            <div className="flex items-center gap-2">
+              {/* All Categories Button */}
+              <div
+                className="flex items-center gap-1 bg-white rounded-md text-xs px-2 py-1 cursor-pointer hover:bg-[#91E92E] transition-colors duration-200"
+              >                <span className="text-black text-xs font-bold">All Categories</span>
+                <ChevronDown size={18} />
+              </div>
+
+              {/* Category Buttons */}
               {categories.map((cat, index) => (
-                <button
+                <div
                   key={index}
-                  className="flex items-center gap-2 text-gray-600 hover:text-primary-600"
+                  className="flex items-center gap-1 bg-[#91E92E] rounded-md text-xs px-8 py-1 cursor-pointer hover:bg-white transition-colors duration-200"
                 >
-                  {cat.icon}
-                  <span>{cat.label}</span>
-                </button>
+                  {React.cloneElement(cat.icon, { size: 18, className: 'text-black' })}
+<span className="text-black text-xs font-bold">{cat.label}</span>
+                </div>
+
+
+
               ))}
             </div>
-            
-            <button className="text-primary-600 font-semibold hover:text-primary-700">
-              Today's Deals 🎁
-            </button>
+
+           
           </div>
         </div>
       </nav>
@@ -45,15 +50,17 @@ export default function CategoryNav({ isOpen }: { isOpen: boolean }) {
       {/* Mobile Navigation */}
       {isOpen && (
         <div className="lg:hidden bg-white border-t shadow-lg">
-          <div className="container-custom py-4">
-            <div className="grid grid-cols-4 gap-4">
+          <div className="container-custom py-2">
+            <div className="grid grid-cols-4 gap-2">
               {categories.map((cat, index) => (
                 <button
                   key={index}
-                  className="flex flex-col items-center p-3 hover:bg-gray-50 rounded-lg"
+                  className="flex flex-col items-center p-1 bg-[#91E92E] border border-gray-400 hover:bg-gray-200 rounded-md text-xs transition-colors duration-200"
                 >
-                  <div className="text-primary-600 mb-2">{cat.icon}</div>
-                  <span className="text-sm text-gray-700">{cat.label}</span>
+                  <div className="text-black mb-1">
+                    {React.cloneElement(cat.icon, { size: 20 })}
+                  </div>
+                  <span className="text-xs text-black">{cat.label}</span>
                 </button>
               ))}
             </div>

@@ -2,7 +2,7 @@ import { Smartphone, Gift, Star, Download } from 'lucide-react'
 
 export default function MobileAppBanner() {
   return (
-    <div className="relative bg-gradient-to-r from-gray-900 to-black rounded-2xl md:rounded-3xl overflow-hidden">
+    <div className="relative bg-gradient-to-r from-gray-900 to-black rounded-1xl md:rounded-1xl overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
       </div>
@@ -12,7 +12,7 @@ export default function MobileAppBanner() {
           {/* Left Content */}
           <div className="max-w-xl">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-gradient-to-r from-primary-500 to-emerald-500 rounded-2xl">
+              <div className="p-3 bg-gradient-to-r from-primary-500 to-emerald-500 rounded-1xl">
                 <Smartphone className="text-white" size={32} />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-white">
