@@ -1,13 +1,13 @@
 import { Mail, Gift } from 'lucide-react'
 import { useState } from 'react'
+import toast from 'react-hot-toast'
 
 export default function Newsletter() {
   const [email, setEmail] = useState('')
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle newsletter subscription
-    console.log('Subscribed:', email)
+    toast.success(`Subscribed! Look out for deals at ${email}`)
     setEmail('')
   }
 

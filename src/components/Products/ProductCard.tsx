@@ -1,34 +1,51 @@
 import { Heart, Star, ShoppingBag } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import toast from 'react-hot-toast'
+import { useWishlistStore } from '../../store/wishlist.store'
+import { useCartStore } from '../../store/cart.store'
+import type { Product } from '../../types'
 
 interface ProductCardProps {
-  product: {
-    id: number
-    name: string
-    brand: string
-    price: number
-    originalPrice?: number
-    discount?: number
-    image: string
-    rating: number
-    reviewCount: number
-    isNew?: boolean
-    isBestSeller?: boolean
-  }
+  product: Product
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const [isWishlisted, setIsWishlisted] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
+  const isWishlisted = useWishlistStore((s) => s.isWishlisted(product.id))
+  const toggleWishlist = useWishlistStore((s) => s.toggle)
+  const addItem = useCartStore((s) => s.addItem)
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault()
+    addItem(
+      {
+        id: `product-${product.id}`,
+        refId: product.id,
+        kind: 'product',
+        name: product.name,
+        brand: product.brand,
+        price: product.price,
+        image: product.image,
+      },
+      1
+    )
+    toast.success('Added to cart')
+  }
+
+  const handleToggleWishlist = (e: React.MouseEvent) => {
+    e.preventDefault()
+    toggleWishlist(product)
+  }
 
   return (
-    <div 
+    <div
       className="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gray-100"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Product Image */}
-      <div className="relative h-64 overflow-hidden">
+      <Link to={`/product/${product.id}`} className="relative h-64 overflow-hidden block">
         <img
           src={product.image}
           alt={product.name}
@@ -36,7 +53,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             isHovered ? 'scale-110' : 'scale-100'
           }`}
         />
-        
+
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-2">
           {product.discount && (
@@ -58,10 +75,10 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Wishlist Button */}
         <button
-          onClick={() => setIsWishlisted(!isWishlisted)}
+          onClick={handleToggleWishlist}
           className={`absolute top-3 right-3 p-2 rounded-full transition-colors ${
-            isWishlisted 
-              ? 'bg-red-500 text-white' 
+            isWishlisted
+              ? 'bg-red-500 text-white'
               : 'bg-white/80 hover:bg-white text-gray-700'
           }`}
         >
@@ -71,13 +88,16 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Quick Add to Cart */}
         {isHovered && (
           <div className="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm p-3">
-            <button className="w-full btn-primary flex items-center justify-center gap-2 py-2">
+            <button
+              onClick={handleAddToCart}
+              className="w-full btn-primary flex items-center justify-center gap-2 py-2"
+            >
               <ShoppingBag size={18} />
               Add to Cart
             </button>
           </div>
         )}
-      </div>
+      </Link>
 
       {/* Product Info */}
       <div className="p-4">
@@ -126,9 +146,12 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* View Details Button */}
-        <button className="w-full py-2 border-2 border-primary-500 text-primary-600 font-semibold rounded-lg hover:bg-primary-50 transition-colors">
+        <Link
+          to={`/product/${product.id}`}
+          className="block w-full text-center py-2 border-2 border-primary-500 text-primary-600 font-semibold rounded-lg hover:bg-primary-50 transition-colors"
+        >
           View Details
-        </button>
+        </Link>
       </div>
     </div>
   )

@@ -3,6 +3,7 @@ import type { Category } from "../types";
 export const categories: Category[] = [
   {
     id: 1,
+    slug: "electronics",
     name: "Electronics",
     icon: "📱",
     image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=400&q=80",
@@ -11,6 +12,7 @@ export const categories: Category[] = [
   },
   {
     id: 2,
+    slug: "fashion",
     name: "Fashion",
     icon: "👗",
     image: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=400&q=80",
@@ -19,6 +21,7 @@ export const categories: Category[] = [
   },
   {
     id: 3,
+    slug: "home-kitchen",
     name: "Home & Kitchen",
     icon: "🏠",
     image: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=400&q=80",
@@ -27,6 +30,7 @@ export const categories: Category[] = [
   },
   {
     id: 4,
+    slug: "beauty",
     name: "Beauty",
     icon: "💄",
     image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80",
@@ -35,6 +39,7 @@ export const categories: Category[] = [
   },
   {
     id: 5,
+    slug: "sports",
     name: "Sports",
     icon: "⚽",
     image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=400&q=80",
@@ -43,6 +48,7 @@ export const categories: Category[] = [
   },
   {
     id: 6,
+    slug: "books",
     name: "Books",
     icon: "📚",
     image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80",
@@ -51,6 +57,7 @@ export const categories: Category[] = [
   },
   {
     id: 7,
+    slug: "toys-games",
     name: "Toys & Games",
     icon: "🎮",
     image: "https://images.unsplash.com/photo-1531416738519-cf1b25c203cc?auto=format&fit=crop&w=400&q=80",
@@ -59,6 +66,7 @@ export const categories: Category[] = [
   },
   {
     id: 8,
+    slug: "health",
     name: "Health",
     icon: "💊",
     image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=400&q=80",
@@ -66,3 +74,11 @@ export const categories: Category[] = [
     color: "from-teal-500 to-green-500"
   }
 ]
+
+// Maps a category slug to the `category` field used on Product records in
+// data/products.ts. Categories with no entry here have no products yet.
+export const CATEGORY_TO_PRODUCT_FIELD: Record<string, string> = {
+  electronics: "electronics",
+  fashion: "fashion",
+  "home-kitchen": "home",
+}

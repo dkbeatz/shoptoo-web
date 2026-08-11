@@ -1,9 +1,16 @@
 @import "tailwindcss";
+@config "../tailwind.config.js";
 
 :root {
   --primary: #22c55e;
   --primary-light: #86efac;
   --primary-dark: #16a34a;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-primary-500 text-white font-semibold rounded-lg px-5 py-2.5 transition-colors duration-200 hover:bg-primary-600;
+  }
 }
 
 /* Custom Animations */

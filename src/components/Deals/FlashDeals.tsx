@@ -1,5 +1,5 @@
-import { Clock, Zap, ChevronLeft, ChevronRight } from 'lucide-react'
-import CountdownTimer from './CountdownTimer'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import toast from 'react-hot-toast'
 import DealCard from './DealCard'
 import { useRef } from 'react'
 
@@ -144,7 +144,10 @@ export default function FlashDeals() {
         
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
         
-          <button className="btn-primary whitespace-nowrap px-6 py-2 rounded-xl font-semibold hover:shadow-lg transition-shadow">
+          <button
+            onClick={() => toast("You're viewing all current flash deals!", { icon: '⚡' })}
+            className="btn-primary whitespace-nowrap hover:shadow-lg transition-shadow"
+          >
             View All →
           </button>
         </div>

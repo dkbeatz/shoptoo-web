@@ -1,13 +1,31 @@
-import { ShoppingBag, Star, Zap, TrendingUp } from 'lucide-react'
+import { ShoppingBag, Star, TrendingUp } from 'lucide-react'
+import toast from 'react-hot-toast'
 import type { Deal } from '../../types'
+import { useCartStore } from '../../store/cart.store'
 
 interface DealCardProps {
   deal: Deal
 }
 
 export default function DealCard({ deal }: DealCardProps) {
-  const percentageSold = Math.min(Math.round((deal.sold / 300) * 100), 100)
   const savings = deal.originalPrice - deal.discountedPrice
+  const addItem = useCartStore((s) => s.addItem)
+
+  const handleAddToCart = () => {
+    addItem(
+      {
+        id: `deal-${deal.id}`,
+        refId: deal.id,
+        kind: 'deal',
+        name: deal.name,
+        brand: deal.brand,
+        price: deal.discountedPrice,
+        image: deal.image,
+      },
+      1
+    )
+    toast.success('Added to cart')
+  }
 
   return (
     <div className="group bg-white rounded-xl shadow-md border border-gray-100 hover:shadow-2xl hover:border-primary-200 transition-all duration-300 h-full">
@@ -36,7 +54,10 @@ export default function DealCard({ deal }: DealCardProps) {
         </div>
 
         {/* Quick Add Button */}
-        <button className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-gradient-to-r from-primary-500 to-accent-500 text-white px-6 py-2.5 rounded-full shadow-lg font-semibold flex items-center gap-2 hover:shadow-xl hover:-translate-y-0.5">
+        <button
+          onClick={handleAddToCart}
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-gradient-to-r from-primary-500 to-accent-500 text-white px-6 py-2.5 rounded-full shadow-lg font-semibold flex items-center gap-2 hover:shadow-xl hover:-translate-y-0.5"
+        >
           <ShoppingBag size={16} />
           Quick Add
         </button>
@@ -97,7 +118,10 @@ export default function DealCard({ deal }: DealCardProps) {
 
 
         {/* Add to Cart Button */}
-        <button className="w-full btn-primary text-sm py-2.5 font-semibold rounded-lg flex items-center justify-center gap-2 hover:shadow-lg transition-shadow">
+        <button
+          onClick={handleAddToCart}
+          className="w-full btn-primary text-sm py-2.5 hover:shadow-lg transition-shadow"
+        >
           <ShoppingBag size={16} />
           Add to Cart
         </button>

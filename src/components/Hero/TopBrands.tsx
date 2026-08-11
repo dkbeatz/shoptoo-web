@@ -1,7 +1,9 @@
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { useState } from 'react'
+import toast from 'react-hot-toast'
+import { useBrands } from '../../hooks/useCatalog'
 
-const brands = [
+const fallbackBrands = [
   { name: 'Apple', logo: '🍎', rating: 4.8, deals: 45 },
   { name: 'Samsung', logo: '📱', rating: 4.7, deals: 38 },
   { name: 'Nike', logo: '👟', rating: 4.9, deals: 52 },
@@ -17,6 +19,18 @@ const brands = [
 export default function TopBrands() {
   const [currentPage, setCurrentPage] = useState(0)
   const itemsPerPage = 6
+
+  // Brands from /api/v1/brand_route/getall when available, else local list.
+  const { data: apiBrands } = useBrands()
+  const brands =
+    apiBrands && apiBrands.length > 0
+      ? apiBrands.map((b) => ({
+          name: b.name,
+          logo: b.logo || '🏷️',
+          rating: b.rating,
+          deals: b.deals,
+        }))
+      : fallbackBrands
 
   const nextPage = () => {
     setCurrentPage((prev) => (prev + 1) % Math.ceil(brands.length / itemsPerPage))
@@ -60,7 +74,7 @@ export default function TopBrands() {
 
       {/* Brands Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {visibleBrands.map((brand, index) => (
+        {visibleBrands.map((brand) => (
           <div
             key={brand.name}
             className="group bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100"
@@ -68,8 +82,12 @@ export default function TopBrands() {
             <div className="p-4 md:p-5">
               {/* Brand Logo */}
               <div className="flex justify-center mb-4">
-                <div className="w-16 h-16 bg-gradient-to-br from-gray-100 to-white rounded-2xl flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  {brand.logo}
+                <div className="w-16 h-16 bg-gradient-to-br from-gray-100 to-white rounded-2xl flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300 overflow-hidden">
+                  {brand.logo.startsWith('http') ? (
+                    <img src={brand.logo} alt={brand.name} className="w-full h-full object-contain p-2" />
+                  ) : (
+                    brand.logo
+                  )}
                 </div>
               </div>
               
@@ -121,7 +139,10 @@ export default function TopBrands() {
 
       {/* View All Brands Button */}
       <div className="mt-8 text-center">
-        <button className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-emerald-500 text-black font-bold rounded-xl hover:shadow-lg transition-all hover:scale-105 active:scale-95">
+        <button
+          onClick={() => toast('Brand pages — coming soon', { icon: '🚧' })}
+          className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-emerald-500 text-black font-bold rounded-xl hover:shadow-lg transition-all hover:scale-105 active:scale-95"
+        >
           <span>View All Brands</span>
           <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

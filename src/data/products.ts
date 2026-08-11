@@ -1,4 +1,6 @@
-export const products = [
+import type { Product } from '../types'
+
+export const products: Product[] = [
   {
     id: 1,
     name: "Apple iPhone 15 Pro Max",

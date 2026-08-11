@@ -1,5 +1,8 @@
+/** Product ids are numbers for local seed data and strings for API records. */
+export type ProductId = string | number
+
 export interface Product {
-  id: number
+  id: ProductId
   name: string
   brand: string
   price: number
@@ -17,6 +20,7 @@ export interface Product {
 
 export interface Category {
   id: number
+  slug: string
   name: string
   icon: string
   image: string
@@ -46,4 +50,20 @@ export interface User {
 export interface CartItem {
   product: Product
   quantity: number
+}
+
+export interface CartLine {
+  id: string
+  refId: ProductId
+  kind: 'product' | 'deal'
+  name: string
+  brand: string
+  price: number
+  image: string
+  quantity: number
+}
+
+export interface AuthUser {
+  name: string
+  email: string
 }

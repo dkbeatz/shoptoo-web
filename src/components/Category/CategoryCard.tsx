@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import type { Category } from '../../types'
 
 interface CategoryCardProps {
@@ -48,13 +49,16 @@ export default function CategoryCard({ category }: CategoryCardProps) {
         </div>
         
         {/* Explore Button with Arrow Animation */}
-        <button className="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-primary-50 to-emerald-50 hover:from-primary-100 hover:to-emerald-100 text-primary-700 font-semibold transition-all duration-300 group-hover:shadow-md active:scale-95">
+        <Link
+          to={`/category/${category.slug}`}
+          className="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-primary-50 to-emerald-50 hover:from-primary-100 hover:to-emerald-100 text-primary-700 font-semibold transition-all duration-300 group-hover:shadow-md active:scale-95"
+        >
           <span>Explore Now</span>
           <div className="relative">
             <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform duration-300" />
             <ArrowRight size={18} className="absolute top-0 left-0 opacity-0 group-hover:opacity-100 group-hover:translate-x-4 transition-all duration-300" />
           </div>
-        </button>
+        </Link>
         
         {/* Hover Effect Border */}
         <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary-300 rounded-2xl transition-all duration-500 pointer-events-none"></div>

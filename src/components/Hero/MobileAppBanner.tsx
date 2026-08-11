@@ -1,6 +1,9 @@
 import { Smartphone, Gift, Star, Download } from 'lucide-react'
+import toast from 'react-hot-toast'
 
 export default function MobileAppBanner() {
+  const comingSoon = (label: string) => () => toast(`${label} — coming soon`, { icon: '🚧' })
+
   return (
     <div className="relative bg-gradient-to-r from-gray-900 to-black rounded-1xl md:rounded-1xl overflow-hidden">
       {/* Background Pattern */}
@@ -50,7 +53,7 @@ export default function MobileAppBanner() {
             
             {/* App Store Buttons */}
             <div className="flex flex-wrap gap-4">
-              <button className="flex items-center gap-3 bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-xl transition-colors group">
+              <button onClick={comingSoon('App Store download')} className="flex items-center gap-3 bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-xl transition-colors group">
                 <div className="text-2xl">📱</div>
                 <div className="text-left">
                   <p className="text-xs text-gray-400">Download on the</p>
@@ -58,8 +61,8 @@ export default function MobileAppBanner() {
                 </div>
                 <Download size={20} className="group-hover:translate-y-1 transition-transform" />
               </button>
-              
-              <button className="flex items-center gap-3 bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-xl transition-colors group">
+
+              <button onClick={comingSoon('Google Play download')} className="flex items-center gap-3 bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-xl transition-colors group">
                 <div className="text-2xl">▶️</div>
                 <div className="text-left">
                   <p className="text-xs text-gray-400">GET IT ON</p>

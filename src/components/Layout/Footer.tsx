@@ -1,4 +1,17 @@
 import { Facebook, Twitter, Instagram, Youtube, CreditCard, Truck, Shield, Headphones } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import toast from 'react-hot-toast'
+
+// Shop links route to real destinations; the rest (Help/Account/About, socials)
+// have no real content behind them yet, so they surface an honest stub instead
+// of a fake page.
+const shopLinkTo: Record<string, string> = {
+  'All Categories': '/search',
+  "Today's Deals": '/#flash-deals',
+  'Trending': '/search',
+  'New Arrivals': '/category/new-arrivals',
+  'Best Sellers': '/#best-sellers',
+}
 
 const footerLinks = {
   Shop: ['All Categories', 'Today\'s Deals', 'Trending', 'New Arrivals', 'Best Sellers'],
@@ -8,6 +21,11 @@ const footerLinks = {
 }
 
 export default function Footer() {
+  const comingSoon = (label: string) => (e: React.MouseEvent) => {
+    e.preventDefault()
+    toast(`${label} — coming soon`, { icon: '🚧' })
+  }
+
   return (
     <footer className="bg-gray-900 text-white">
       {/* Trust Badges */}
@@ -59,10 +77,16 @@ export default function Footer() {
               Your one-stop destination for all shopping needs. Quality products, amazing prices.
             </p>
             <div className="flex gap-4">
-              {[Facebook, Twitter, Instagram, Youtube].map((Icon, index) => (
+              {[
+                { Icon: Facebook, label: 'Facebook' },
+                { Icon: Twitter, label: 'Twitter' },
+                { Icon: Instagram, label: 'Instagram' },
+                { Icon: Youtube, label: 'YouTube' },
+              ].map(({ Icon, label }) => (
                 <a
-                  key={index}
+                  key={label}
                   href="#"
+                  onClick={comingSoon(label)}
                   className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors"
                 >
                   <Icon size={20} />
@@ -78,12 +102,22 @@ export default function Footer() {
               <ul className="space-y-2">
                 {links.map((link) => (
                   <li key={link}>
-                    <a
-                      href="#"
-                      className="text-gray-400 hover:text-primary-400 transition-colors"
-                    >
-                      {link}
-                    </a>
+                    {title === 'Shop' ? (
+                      <Link
+                        to={shopLinkTo[link]}
+                        className="text-gray-400 hover:text-primary-400 transition-colors"
+                      >
+                        {link}
+                      </Link>
+                    ) : (
+                      <a
+                        href="#"
+                        onClick={comingSoon(link)}
+                        className="text-gray-400 hover:text-primary-400 transition-colors"
+                      >
+                        {link}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
